@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncSurveys - Turning Surveys Into Analytics</title>
+  <link rel="icon" type="image/x-icon" href="logo lp.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    html {
+    scroll-behavior: smooth;
+  }
+
+    .hero-image {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    border-radius: 3px 3px 0px 0px;
+    box-shadow: 0 40px 240px rgba(79,142,247,0.14);
+    border: 1px solid #e9ecef;
+  }
+
+  body {
+    opacity: 0;
+    transform: translateY(5px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(0px);
+    }
+    to {
+        opacity: 0.5;
+        transform: translateY(0);
+    }
+}
+
+    /* Feature card and Image  */
+
+  .features-section {
+      background: #f7fafc;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .feature-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .feature-item:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .feature-item:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .feature-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .feature-content {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .feature-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #194775;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .feature-description {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-list-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-color: #3b82f6;
+        }
+
+        .feature-icon {
+            color: #164b90;
+            font-size: 24px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .feature-image {
+            flex: 1;
+            height: 500px;
+            margin-top: 100px;
+
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 3px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-image img:hover {
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-item {
+                flex-direction: column !important;
+                gap: 40px;
+                margin-bottom: 80px;
+            }
+
+            .feature-image {
+              
+                margin-top: 0px;
+
+            }
+
+            .feature-item.reverse {
+                flex-direction: column !important;
+            }
+
+            .feature-title {
+              font-size: 1.8rem;
+              margin-bottom: 16px;
+            }
+
+            .feature-description {
+              font-size: 1rem;
+              margin-bottom: 20px;
+            }
+
+            .features-section {
+                padding: 60px 20px;
+            }
+
+            .section-header {
+                margin-bottom: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .feature-title {
+              font-size: 1.8rem;
+              margin-bottom: 16px;
+            }
+
+            .feature-description {
+              font-size: 1rem;
+              margin-bottom: 20px;
+            }
+
+            .feature-list-item {
+                padding: 12px;
+            }
+
+            .feature-icon {
+                font-size: 20px;
+            }
+        }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .hero p {
+      font-size: 18px;
+    }
+
+    .hero-image img {
+      max-width: 90%;
+    }
+
+    .nav-links {
+      display: none;
+      padding-bottom: 10px;
+    }
+
+    .nav-actions
+    {
+      padding-bottom: 10px;
+    }
+
+    .logo-group {
+      display: none;
+    }
+
+    .nav-actions {
+      padding: 15px;
+    }
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+.no-card {
+  font-size: 15px;
+  color: #555;
+  font-weight: 500;
+  background-color: #576688;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <div class="logo-group">
+        <img src="logo.svg" alt="Logo" class="logo-img" />
+        <span class="logo">SyncSurveys</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Login</a>
+        <a href="signup.html" class="btn-primary">Sigup</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="yc-badge">Smarter Surveys, Real Results</div>
+      <h1>Turning Surveys Into Analytics</h1>
+      <p>SyncSurveys gives businesses a secure and anonymous survey platform to measure impact and collect insights efficiently — powered by AI-driven surveys and analysis.</p>
+      <a href="main.html" class="btn-primary hero-btn">Get Started For Free</a>
+      <div class="hero-image">
+        <img src="AnalyticsFinal.png" alt="SyncSurvey Dashboard Preview">
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+  <h2>Features</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon anonymity"></div>
+      <h3>Anonymity</h3>
+      <p>Collect responses confidentially to ensure unbiased feedback from clients.</p>
+    </div>
+    
+    <div class="feature-card">
+  <div class="feature-icon"><i class="fas fa-robot"></i></div>
+  <h3>AI Insight</h3>
+  <p>Type short prompts, and let AI generate high-quality surveys in seconds.</p>
+</div>
+
+    
+    <div class="feature-card">
+      <div class="feature-icon analytics"></div>
+      <h3>Advanced Analytics</h3>
+      <p>Visualize responses through dashboards, charts, Graphs, etc.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon email"></div>
+      <h3>Email Intagration</h3>
+      <p>Send surveys to your respondents with a quick and easy Email management system.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon export"></div>
+      <h3>Data Export</h3>
+      <p>Export survey results and AI reports as Excel, CSV, or PDF files for offline storage and analysis.</p>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-icon templates"></div>
+      <h3>Drafts</h3>
+      <p>Save unfinished surveys as drafts and publish them whenever you're ready.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="features-section">
+
+        <!-- Feature 1: Text Left, Image Right -->
+        <div class="feature-item">
+            <div class="feature-content">
+                <h3 class="feature-title">Create Multiple Survey Types</h3>
+                <p class="feature-description">The Create feature in SyncSurvey empowers users to design and launch surveys effortlessly with our AI assistant. Whether you're conducting employee feedback, student evaluations, or anonymous public polls, our intuitive interface makes survey creation fast, flexible, and effective.</p>
+                <ul class="feature-list">
+            </div>
+            <div class="feature-image">
+                <img src="Create.png" alt="Care Management Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display: none; width: 100%; height: 300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">Create Preview</div>
+            </div>
+        </div>
+
+        <!-- Feature 2: Text Right, Image Left -->
+        <div class="feature-item reverse">
+            <div class="feature-content">
+                <h3 class="feature-title">Analyse Surveys Using AI</h3>
+                <p class="feature-description">Turn raw feedback into meaningful action with SyncSurvey’s Insightful Analytics. Once your survey is live and responses start coming in, our powerful analytics dashboard automatically compiles and visualizes the data — making it easy to understand what your audience is really saying.</p>
+                <ul class="feature-list">
+            </div>
+            <div class="feature-image">
+                <img src="AnalyticsFinal.png" alt="Resident Monitoring Interface" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display: none; width: 100%; height: 300px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 16px; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">Monitoring Dashboard Preview</div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Text Left, Image Right -->
+        <div class="feature-item">
+            <div class="feature-content">
+                <h3 class="feature-title">Email Management System</h3>
+                <p class="feature-description">With SyncSurvey’s Email List feature, you can easily manage who receives your surveys while maintaining anonymity and compliance. Send surveys to your clients with a quick and easy Email management system.</p>
+                <ul class="feature-list">
+            </div>
+            <div class="feature-image">
+                <img src="EmaiFinal.png" alt="Business Operations Dashboard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div style="display: none; width: 100%; height: 300px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 16px; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">Business Suite Preview</div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- Customer Journey Section -->
+  <section class="journey">
+    <div class="container journey-content">
+      <h2>Build seamless survey flows</h2>
+      <ol class="journey-steps">
+        <li><strong>1:</strong> Create a survey</li>
+        <li><strong>2:</strong> Choose your audience</li>
+        <li><strong>3:</strong> Send personalized surveys</li>
+        <li><strong>4:</strong> Analyze and act on feedback</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="integrations" id="pricing">
+    <div class="container">
+    <h2>Pricing</h2>
+    <p class="pricing-subtitle">Choose the plan that works best for your needs</p>
+    
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <h3>Free</h3>
+          <div class="price">$0<span>/14-day free trial</span></div>
+          <div class="no-card">(No card required)</div>
+        </div>
+        <div class="pricing-features">
+          <ul>
+            <li>Up to 20 active surveys</li>
+            <li>1,000 responses/survey</li>
+            <li>AI survey Creator</li>
+            <li>Advanced analytics</li>
+            <li>Email support</li>
+            <li>Data export (PDF, Excel, CSV)</li>
+          </ul>
+        </div>
+        <a href="#signup-free" class="btn-outline pricing-btn">Get Started</a>
+      </div>
+      
+      <div class="pricing-card popular">
+        <div class="popular-tag">Most Popular</div>
+        <div class="pricing-card-header">
+          <h3>Premium</h3>
+          <div class="price">$10<span>/month</span></div>
+        </div>
+        <div class="pricing-features">
+          <ul>
+            <li>Up to 20 active surveys</li>
+            <li>1,000 responses/survey</li>
+            <li>AI survey Creator</li>
+            <li>Advanced analytics</li>
+            <li>Email support</li>
+            <li>Data export (PDF, Excel, CSV)</li>
+          </ul>
+        </div>
+        <a href="#signup-pro" class="btn-primary pricing-btn">Get Started</a>
+      </div>
+      
+      <div class="pricing-card">
+        <div class="pricing-card-header">
+          <h3>Pro</h3>
+          <div class="price">$100<span>/year</span></div>
+        </div>
+        <div class="pricing-features">
+          <ul>
+            <li>Up to 20 active surveys</li>
+            <li>1,000 responses/survey</li>
+            <li>AI survey Creator</li>
+            <li>Advanced analytics</li>
+            <li>Email support</li>
+            <li>Data export (PDF, Excel, CSV)</li>
+          </ul>
+        </div>
+        <a href="#contact-sales" class="btn-outline pricing-btn">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQs Section -->
+<section class="pricing" id="faq"> 
+    <div class="pricing-faq">
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Can I change plans later?</h4>
+          <p>Yes, you can upgrade or downgrade your plan at any time. Changes will be effective immediately.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do I need to be online to respond to surveys?</h4>
+          <p>Yes, Your device needs to be connected to the internet to upload the survey responses.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I cancel my plan?</h4>
+          <p>Yes, you can cancel your plan at anytime no questions asked.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How secure is my data?</h4>
+          <p>Your data is encrypted in transit and at rest. We're GDPR compliant and never share your data with third parties.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Footer -->
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <div class="footer-logo">
+          <img src="logo.svg" alt="SyncSurvey Logo">
+          SyncSurveys
+        </div>
+        <p>SyncSurveys gives businesses a secure and anonymous survey platform to measure impact and collect insights efficiently — powered by AI-driven surveys and analysis.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Email" class="social-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v16H4z" fill="none"/>
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-col" id="contact">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="TermsOfService.html">Terms of Service</a></li>
+          <li><a href="PrivacyPolicy.html">Privacy Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Your email address" required>
+          <input type="text" placeholder="Your name">
+          <input type="text" placeholder="Enquirey">
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-divider"></div>
+    
+    <div class="footer-bottom">
+      <div>&copy; 2025 SyncSurveys, Inc. All rights reserved.</div>
+      
+    </div>
+  </div>
+</footer>
+
+</body>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.hero-btn');
+    btn.classList.add('animate-shine');
+  });
+</script>
+
+</html>

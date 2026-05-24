@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Analytics Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --primary-light: #e3f2fd;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --background-color: #f5f7fa;
+            --card-color: #ffffff;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --error-color: #f44336;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.2s ease-out forwards;
+            overflow-x: hidden
+        }
+        
+         @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-header {
+            padding: 15px 24px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, var(--primary-color), #1565c0);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .header-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .text-truncate {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 350px; /* or desired width */
+            display: inline-block;
+        }
+
+        .select-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .select-btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        .export-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+       @media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-title,
+    .header-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .header-actions {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .header-actions .header-text {
+        order: 2;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .select-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .export-btn {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+        /* Select survey overlay */
+    
+        /* Modern Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            right: 20.5%;   
+            z-index: 2000;   
+            display: none;   
+            justify-content: center;   
+            align-items: center;   
+            width: 100%;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 80vh;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease-out;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 32px 32px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 48px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            background: white;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 57%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 20px;
+        }
+
+        .modal-body {
+            padding: 0 32px;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+
+        .survey-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .survey-table th {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .survey-table td {
+            padding: 20px 16px;
+            
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .survey-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .survey-table tbody tr {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .survey-table tbody tr:hover {
+            background: var(--background-color);
+            transform: translateX(4px);
+        }
+
+        .survey-table tbody tr.hidden {
+            display: none;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status.active {
+            color: var(--success-color);
+        }
+
+        .status.inactive {
+            color: var(--error-color);
+        }
+
+        .status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status.active::before {
+            background: var(--success-color);
+        }
+
+        .status.inactive::before {
+            background: var(--error-color);
+        }
+
+        .modal-footer {
+            padding: 24px 32px;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .close-btn {
+            background: var(--text-secondary);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .no-results.hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .modal-overlay {
+            position: fixed;
+            right: 0%;   
+            top: 2%;
+
+            z-index: 2000; 
+        }
+
+            .modal-content {
+                max-width: 100%;
+                margin: 10px;
+                max-height: 90vh;
+            }
+            
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 20px;
+            }
+            
+            .survey-table th,
+            .survey-table td {
+                padding: 12px 8px;
+                font-size: 14px;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+        }
+
+
+        /* select export */
+        .export-overlay {
+    position: fixed;
+    top: -40%;
+    left: 37%;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+@media (max-width: 768px) {
+            .export-overlay {
+            top: -41%;
+            left: 0%;
+        }
+    }
+.overlay-content {
+    text-align: center;
+    background-color: var(--background-color);;
+    padding: 30px 50px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+.export-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.format-btn,
+.cancel-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.format-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.format-btn:hover {
+    background-color: #0056b3;
+}
+
+.cancel-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268;
+}
+
+
+        /* dashboard */
+        .dashboard-container {
+            max-width: 100vw;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: var(--card-color);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), #1565c0);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .metric-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .metric-value {
+            font-size: 36px;
+            font-weight: 500;
+            color: gray;
+            margin-bottom: 8px;
+        }
+
+        .metric-change {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            color: gray;
+        }
+
+        .metric-change.positive {
+            color: var(--success-color);
+        }
+
+        .metric-change.negative {
+            color: var(--error-color);
+        }
+
+       .charts-grid {
+            display: grid;
+            grid-template-columns: 65% 32.5%;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .charts-grid-1 {
+            display: grid;
+            grid-template-columns: 100%;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 100%;
+            }
+        }
+        
+        .chart-card {
+            background: var(--card-color);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            min-height: auto !important;
+            overflow: hidden;
+
+        }
+
+        .chart-card.minimized {
+            padding: 12px 24px;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chart-card.minimized .chart-header {
+            margin-bottom: 0;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .chart-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .chart-card.minimized .chart-subtitle {
+            display: none;
+        }
+
+        .chart-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .chart-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chart-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .chart-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .list-btn {
+           background: none;
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin-left: 8px; 
+        }
+
+        .list-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .minimize-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin-left: 8px;
+        }
+
+        .minimize-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .minimize-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .chart-card.minimized .minimize-btn svg {
+            transform: rotate(180deg);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .chart-card.minimized .chart-container {
+            height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .chart-card.minimized .chart-actions .chart-btn:not(.minimize-btn) {
+            display: none;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .chart-btn {
+                text-align: center;
+            }
+
+            .minimize-btn {
+                visibility: hidden;
+            }
+        }
+
+        .ai-recommendations {
+            background: var(--card-color);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 32px;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ai-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-color), #1565c0);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+
+        .recommendation-item {
+            background: var(--primary-light);
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .recommendation-text {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .recommendation-impact {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 16px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .metric-value {
+                font-size: 28px;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Responses */
+        .card {
+            background: var(--card-color);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .tab-buttons {
+            display: flex;
+            background: var(--background-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 16px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button.active {
+            color: var(--text-primary);
+            background: var(--card-color);
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .tab-button:hover:not(.active) {
+            color: var(--text-primary);
+            background: var(--border-color);
+        }
+
+        .tab-content {
+            padding: 32px;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel h2 {
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+
+        .tab-panel p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 5px;
+        }
+
+        .response-content {
+            margin-bottom: 10px;
+        }
+
+        .survey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            }
+
+        .survey-header .left,
+        .survey-header .right {
+            display: flex;
+            gap: 8px;
+            }
+
+        .survey-header h4 {
+            margin: 0;
+            font-weight:600
+            }
+
+        .left-ans {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+        .survey-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .survey-header .right {
+            align-self: flex-start; /* aligns to left */
+        }
+
+        }
+
+        #statistics > h4 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+}
+
+.ttt {
+  background: #f9f9f9;
+    border-left: 4px solid #1e90ff;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.5;  
+}
+
+#statistics p {
+    background: #f9f9f9;
+    border-left: 4px solid #1e90ff;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 8px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.survey-header {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.survey-header .left,
+.survey-header .right {
+    flex: 1 1 300px;
+}
+
+@media (max-width: 600px) {
+        .survey-header .left,
+.survey-header .right {
+    flex: 1 1 0px;
+}
+
+        }
+
+.survey-header h4 {
+    margin: 4px 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+.left-ans {
+    font-weight: 500;
+    color: #1e90ff;
+}
+
+/* response bars */
+.question-stats {
+  display: flex;
+  font-family: 'Segoe UI', sans-serif;
+  padding-bottom: 15px;
+}
+
+.question-stat {
+  border-radius: 12px;
+}
+
+.question-stat-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1565c0; /* Matches the response bar palette */
+  margin-bottom: 4px;
+}
+
+.question-stat-label {
+  font-size: 15px;
+  color: #666;
+  font-weight: 500;
+}
+
+ .response-bars {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.response-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 14px;
+}
+
+.response-option {
+  width: 150px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #333;
+}
+
+.response-bar-container {
+  flex-grow: 1;
+  background-color: #e0e0e0;
+  height: 35px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.response-bar-fill {
+  height: 100%;
+  line-height: 24px;
+  color: white;
+  font-size: 13px;
+  text-align: right;
+  padding-right: 8px;
+  border-radius: 6px 0 0 6px;
+}
+
+/* Assign custom colors to each response option */
+.response-bar:nth-child(1) .response-bar-fill { background-color: #1976d2; }
+.response-bar:nth-child(2) .response-bar-fill { background-color: #1565c0; }
+.response-bar:nth-child(3) .response-bar-fill { background-color: #0d47a1; }
+.response-bar:nth-child(4) .response-bar-fill { background-color: #42a5f5; }
+.response-bar:nth-child(5) .response-bar-fill { background-color: #90caf9; }
+
+.response-percent {
+  width: 40px;
+  text-align: right;
+  font-size: 14px;
+  color: #444;
+}
+    
+@media (max-width: 600px) {
+  .response-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .response-option,
+  .response-bar-container,
+  .response-percent {
+    width: 100%;
+  }
+
+  .response-bar-fill {
+    text-align: right;
+    padding-right: 12px;
+  }
+
+  .response-percent {
+    text-align: left;
+    margin-top: 4px;
+  }
+
+  .question-stat {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .question-stat-value {
+    font-size: 18px;
+  }
+
+  .question-stat-label {
+    font-size: 13px;
+  }
+}
+
+
+    
+        .insight-card {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .card-header {
+            color: black;
+            padding: 24px 0px 0px 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* spacing between icon and title */
+        }
+
+        .right-section {
+            justify-content: flex-end;
+            padding: 0px 24px  0px 0px
+        }
+
+        .ai-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary-color), #1565c0);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+
+        }
+
+        .card-content {
+            padding: 24px;
+        }
+
+        .full-report {
+            line-height: 1.6;
+            color: #4b5563;
+            position: relative;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .full-report.collapsed {
+            max-height: 4.8em; /* Approximately 3 lines */
+        }
+
+        .full-report.expanded {
+            max-height: none;
+        }
+
+        .full-report p {
+            margin: 0;
+        }
+
+        .card-actions {
+            padding: 20px 24px;
+            background-color: #f8f9fa;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .expand-btn .material-icons {
+            transition: transform 0.3s ease;
+        }
+
+        .expand-btn.expanded .material-icons {
+            transform: rotate(180deg);
+        }
+
+        .fade-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(transparent, white);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .fade-overlay.hidden {
+            opacity: 0;
+        }
+
+        /* Question overlay*/
+        .questionsOverlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 16.5%;
+            top: -6%;
+            width: 100%;
+            height: 100%;
+            
+        }
+
+        .questionsOverlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .overlay-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { 
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to { 
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .closeQuestions-btn {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .closeQuestions-btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        .closeQuestions-btn .material-icons {
+            color: var(--text-secondary);
+            font-size: 24px;
+        }
+
+        .overlay-content h3 {
+            margin: 0 0 20px 0;
+            color: var(--text-color);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        #searchQuestionsInput {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        #searchQuestionsInput:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        #questionsList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #questionsList li {
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background-color: #fafafa;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        #questionsList li:hover {
+            background-color: var(--primary-light);
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        #questionsList li:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+    .questionsOverlay {
+        left: 0;
+        top: 5.2%;
+        width: 100%;
+        height: 100%;
+    }
+
+    .overlay-content {
+        width: 90%;
+        padding: 20px;
+        border-radius: 8px;
+        max-height: 90vh;
+    }
+
+    .overlay-content h3 {
+        font-size: 20px;
+    }
+
+    #searchQuestionsInput {
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+    #questionsList li {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+.no-data {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            color: grey;
+            font-size: 48px;
+            font-weight: 800;
+            opacity: 0.15;
+            pointer-events: none;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-title">
+                <button class="select-btn">
+                    <span class="material-icons">dashboard</span>
+                    Select Survey
+                </button>
+                <div class="header-text">
+                    <span class="material-icons">library_add_check</span>
+                    <span class="text-truncate" title="Survey Title - Employee Engagement Survey 2025">No Data</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="header-text">
+                    <span class="material-icons">date_range</span>
+                    <span class="text-truncate" title="Start Date: January 5, 2025  -  End Date: January 12, 2025">No Data</span>
+                </div>
+                <button class="export-btn">
+                    <span class="material-icons">file_download</span>
+                    Export Report
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Export Survey Modal -->
+    <div id="overlay" class="export-overlay">
+        <div class="overlay-content">
+            <h3>Select export format</h3>
+            <div class="export-options">
+                <button class="format-btn" onclick="exportData('pdf')">PDF</button>
+                <button class="format-btn" onclick="exportData('excel')">Excel</button>
+                <button class="format-btn" onclick="exportData('csv')">CSV</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Select Survey Modal -->
+    <div id="surveyModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select Survey</h3>
+                <div class="search-container">
+                    <span class="search-icon"><span class="material-icons">search</span></span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input"
+                        placeholder="Search surveys..."
+                        oninput="filterSurveys()"
+                    >
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <table class="survey-table">
+                    <thead>
+                        <tr>
+                            <th>Survey Name</th>
+                            <th>Date Created</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="surveyList">
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Customer Feedback Survey</td>
+                            <td>2025-06-15</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Exit Interview Survey</td>
+                            <td>2025-05-01</td>
+                            <td><span class="status inactive">Inactive</span></td>
+                        </tr>
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Employee Satisfaction Survey</td>
+                            <td>2025-06-01</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Product Usage Survey</td>
+                            <td>2025-04-20</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Market Research Survey</td>
+                            <td>2025-03-10</td>
+                            <td><span class="status inactive">Inactive</span></td>
+                        </tr>
+                        <tr class="survey-item" onclick="selectSurvey(this)">
+                            <td>Training Evaluation Survey</td>
+                            <td>2025-05-15</td>
+                            <td><span class="status active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+            </div>
+            
+            <div class="modal-footer">
+                <button onclick="closeModal()" class="close-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="dashboard-container">
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">Total Questions</div>
+                    <div class="metric-icon">
+                        <span class="material-icons">assignment</span>
+                    </div>
+                </div>
+                <div class="metric-value">0</div>
+                <div class="metric-change ">
+                    <span class="material-icons">trending_up</span>
+                    +0% from last survey
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">Total Responses</div>
+                    <div class="metric-icon">
+                        <span class="material-icons">people</span>
+                    </div>
+                </div>
+                <div class="metric-value">0</div>
+                <div class="metric-change ">
+                    <span class="material-icons">trending_up</span>
+                    +0% from last survey
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">ToTal Surveys Sent</div>
+                    <div class="metric-icon">
+                        <span class="material-icons">timer</span>
+                    </div>
+                </div>
+                <div class="metric-value">0</div>
+                <div class="metric-change ">
+                    <span class="material-icons">trending_up</span>
+                    +0% from last survey
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <div class="metric-title">Response Rate</div>
+                    <div class="metric-icon">
+                        <span class="material-icons">analytics</span>
+                    </div>
+                </div>
+                <div class="metric-value">0%</div>
+                <div class="metric-change ">
+                    <span class="material-icons">trending_up</span>
+                    +0% from last survey
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card" id="chart1">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-title">Response Trends</div>
+                    <div class="chart-subtitle">Daily survey responses over time</div>
+                </div>
+                <div class="chart-actions">
+                    <button class="chart-btn active" data-range="24Hrs">24Hrs</button>
+                    <button class="chart-btn" data-range="7D">7D</button>
+                    <button class="chart-btn" data-range="30D">30D</button>
+                    <button class="minimize-btn" onclick="toggleMinimize('chart1')">
+                        <div>
+                            <span class="material-icons">minimize</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="responseChart"></canvas>
+                <div class="no-data">No Data</div>
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary); font-size: 14px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-card" id="chart2">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-title">Overall Rating</div>
+                    <div class="chart-subtitle">Rating Distribution</div>
+                </div>
+                <div class="chart-actions">
+                    <button class="minimize-btn" onclick="toggleMinimize('chart2')">
+                        <div>
+                            <span class="material-icons">minimize</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+                <div class="no-data">No Data</div>
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary); font-size: 14px;">
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="charts-grid-1">
+
+        <div class="chart-card" id="chart3">
+            <div class="chart-header">
+                <div>
+                    <div class="chart-title">Multiple Distribution</div>
+                    <div class="chart-subtitle">Q: No Data</div>
+                </div>
+                <div class="chart-actions">
+                    <button class="list-btn" id="questionsToggleButton">
+                        <div style="margin-top: 5px;">
+                            <span class="material-icons">list</span>
+                        </div>
+                    </button>
+                    <button class="minimize-btn" onclick="toggleMinimize('chart3')">
+                        <div>
+                            <span class="material-icons">minimize</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chartCanvas"></canvas>
+                <div class="no-data">No Data</div>
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-secondary); font-size: 14px;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    
+
+    <div class="insight-card">
+        <div class="card-header">
+            <div class="left-section">
+                <div class="ai-icon">
+                    <span class="material-icons">psychology</span>
+                </div>
+                <h2 class="card-title">AI Insights</h2>
+            </div>
+
+            <div class="right-section">
+                <button class="btn btn-secondary" onclick="getAIInsight()">
+                    <span class="material-icons">refresh</span>
+                    Refresh
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="card-content">            
+            <div class="full-report collapsed" id="reportContent">
+                <p id="dataContainer">
+                    No Data
+                </p>
+                <div class="fade-overlay" id="fadeOverlay"></div>
+            </div>
+        </div>
+        
+        <div class="card-actions">
+
+            <button class="btn btn-secondary expand-btn" id="expandBtn">
+                <span class="material-icons">expand_more</span>
+                <span id="expandText">Expand</span>
+            </button>
+            
+            <a id="downloadLink" class="btn btn-primary">
+                <span class="material-icons">download</span>
+                Download Insight
+            </a>
+        </div>
+    </div>
+    
+
+        <!-- Responses -->
+        <div class="card">
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="switchTab('overview')">Respondents</button>
+            <button class="tab-button" onclick="switchTab('statistics')">Questions</button>
+        </div>
+        
+        <div class="tab-content">
+            <div id="overview" class="tab-panel active">
+                    
+                       
+
+                
+            </div>
+            
+            
+            <div id="statistics" class="tab-panel">
+                    
+            </div>
+        </div>
+    </div>
+
+    
+    </div>
+
+    <script>
+        //Question overlay
+        // Get elements
+        const questionsToggleButton = document.getElementById('questionsToggleButton');
+        const overlay = document.getElementById('questionsOverlay');
+        const closeButton = document.getElementById('closeQuestionsOverlay');
+        const overlayContent = document.querySelector('.overlay-content');
+
+        // Open overlay when button is clicked
+        questionsToggleButton.addEventListener('click', function() {
+            overlay.classList.add('active');
+        });
+
+        // Close overlay when close button is clicked
+        closeButton.addEventListener('click', function() {
+            overlay.classList.remove('active');
+        });
+
+        // Close overlay when clicking outside the content
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                overlay.classList.remove('active');
+            }
+        });
+
+        // Prevent overlay from closing when clicking inside the content
+        overlayContent.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        // Optional: Close overlay with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                overlay.classList.remove('active');
+            }
+        });
+
+        // Basic search functionality
+        const searchInput = document.getElementById('searchQuestionsInput');
+        const questionsList = document.getElementById('questionsList');
+        const questions = questionsList.querySelectorAll('li');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            questions.forEach(function(question) {
+                const text = question.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    question.style.display = 'block';
+                } else {
+                    question.style.display = 'none';
+                }
+            });
+        });
+
+
+
+        // Animate metric cards on load
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.metric-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+
+        //chart minimization
+        function toggleMinimize(chartId) {
+            const chartCard = document.getElementById(chartId);
+            chartCard.classList.toggle('minimized');
+        }
+        
+
+        //Responses
+        function switchTab(tabName) {
+            // Hide all tab panels
+            const panels = document.querySelectorAll('.tab-panel');
+            panels.forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab panel
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+       
+
+  // search funtionality
+    function filterSurveys() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll("#surveyList .survey-item");
+
+    rows.forEach(row => {
+        const title = row.cells[0].textContent.toLowerCase(); // Assuming title is in the first <td>
+        if (title.includes(filter)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+    });
+}
+
+
+ 
+
+    </script>
+</body>
+</html>

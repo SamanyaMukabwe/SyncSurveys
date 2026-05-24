@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --primary-hover: #1565c0;
+            --primary-light: #e3f2fd;
+            --text-color: #333333;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --bg-color: #f9f9f9;
+            --background-color: #f5f7fa;
+            --card-color: #ffffff;
+            --card-bg: #ffffff;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --error-color: #f44336;
+            --inactive-color: #9e9e9e;
+            --draft-color: #673ab7;
+            --header-height: 64px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.5;
+            height: 100vh;
+        }
+
+        
+        
+        
+        /* Main Content Styles */
+        .main-content {
+            padding: 10px;
+            max-width: 100vw;
+            height: 100vh;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .navigation {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 20px;
+    }
+
+    .nav-button {
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 5px  20px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-button:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+
+    .nav-button.primary {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(71, 118, 230, 0.2);
+    }
+
+    .nav-button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(71, 118, 230, 0.3);
+    }
+
+    .nav-prev .material-icons {
+      margin-right: 8px;
+    }
+
+    .nav-next .material-icons {
+      margin-left: 8px;
+    }
+
+    .head-links {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+        
+        /* Survey Card Styles */
+        .survey-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .survey-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .survey-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .survey-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .status-active {
+            background-color: var(--success-color);
+        }
+        
+        .status-inactive {
+            background-color: var(--inactive-color);
+        }
+        
+        .survey-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .survey-description {
+            margin-bottom: 24px;
+        }
+        
+        .description-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .description-content {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .survey-tags {
+            margin-bottom: 24px;
+        }
+        
+        .tags-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .tag {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .survey-stats {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .stat-icon {
+            color: var(--primary-color);
+        }
+        
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .survey-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        .btn-danger {
+            background-color: var(--error-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-icon {
+            font-size: 18px;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .survey-title {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                display: inline-block;
+                max-width: 200px; /* adjust to approximate 21 characters */
+                vertical-align: bottom;
+            }
+            
+            .survey-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .survey-stats {
+                flex-direction: column;
+                gap: 16px; /* slightly smaller gap on mobile */
+            }
+            
+            .survey-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--card-color);
+            width: 90%;
+            max-width: 1200px;
+            height: 90%;
+            border-radius: 12px;
+            box-shadow: 10px 20px 20px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 5px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafbfc;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 24px 0px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--);
+        }
+        
+        .email-section {
+            flex: 2;
+            padding: 32px;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+        }
+
+        .contacts-section {
+            overflow: hidden;
+            flex: 1;
+            padding: 32px;
+            background: #fafbfc;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .email-templates {
+            margin-bottom: 30px;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        .template-option {
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--card-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            max-height: 120px;
+            min-width: 160px;
+            aspect-ratio: 1;
+        }
+
+        .template-option:hover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+        }
+
+        .template-option.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+        }
+
+        .template-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .template-preview {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .email-compose {
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .contacts-list {
+            overflow: hidden;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-checkbox {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .contact-email {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .select-all-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        margin-bottom: 10px;
+    }
+
+        .select-all-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .modal-footer {
+            padding: 24px 32px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .copy-link-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .copy-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px 0px 0px 8px;
+            background: #f8f9fa;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 13px 20px;
+            border-radius: 0px 8px 8px 0px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #1565c0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1565c0;
+        }
+
+        .selected-count {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        @media (max-width: 768px) {
+    .modal {
+        width: 95%;
+        height: 95%;
+        border-radius: 10px;
+    }
+
+    .modal-header,
+    .modal-footer {
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .modal-body {
+        flex-direction: column;
+    }
+
+    .email-section,
+    .contacts-section {
+        flex: 1;
+        padding: 16px;
+        border: none;
+    }
+
+    .templates-grid {
+        grid-template-columns: 1fr 1fr; /* from 4 columns to 2 */
+    }
+
+    .template-option {
+        min-width: auto;
+        aspect-ratio: unset;
+        height: auto;
+    }
+
+    .copy-link-section {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .copy-input,
+    .copy-btn {
+        width: 100%;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+
+    </style>
+</head>
+<body>
+    <div id="customAlert" style="
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #e3f2fd;
+    border: 1px solid #1a73e8;
+    color: #1565c0;
+    padding: 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+    opacity: 1;
+"></div>
+
+    <div class="main-content">
+        <div class="survey-card">
+            
+            <div class="navigation">
+                <div class="nav-left">
+                    <a href="surveys.html" class="head-links" >
+                        <button class="nav-button nav-prev">
+                        <span class="material-icons">arrow_back</span>
+                        Previous Section
+                        </button>
+                    </a>
+                </div>
+            
+                <div class="nav-right">
+                    <!-- Optional: Add something here if needed -->
+                </div>
+            </div>
+
+            <div class="survey-header">
+                <h2 class="survey-title">Customer Satisfaction Survey</h2>
+                <span class="survey-status status-inactive">Inactive</span>
+            </div>
+            
+            <div class="survey-info">
+                <div class="info-item">
+                    <span class="info-label">Created On</span>
+                    <span class="info-value">May 5, 2025</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Expires On</span>
+                    <span class="info-value">June 10, 2025</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Created By</span>
+                    <span class="info-value">John Doe</span>
+                </div>
+            </div>
+            
+            <div class="survey-description">
+                <h3 class="description-label">Description</h3>
+                <p class="description-content">
+                    This survey aims to gather feedback from our customers about their recent shopping experience. 
+                    The results will help us improve our services and better meet customer expectations.
+                    Responses are anonymous and will be used for internal improvement purposes only.
+                </p>
+            </div>
+            
+            
+            <div class="survey-stats">
+                <div class="stat-item">
+                    <i class="material-icons stat-icon">help_outline</i>
+                    <div>
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="material-icons stat-icon">people</i>
+                    <div>
+                        <span class="stat-value">0</span>
+                        <span class="stat-label">Responses</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="material-icons stat-icon">visibility</i>
+                    <div>
+                        <span class="stat-value">27</span>
+                        <span class="stat-label">Views</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="survey-actions">
+                <button class="btn btn-primary">
+                    <i class="material-icons btn-icon">play_arrow</i>
+                    Activate Survey
+                </button>
+                <a href="questions.html" class="btn-link">
+                <button class="btn btn-outline">
+                    <i class="material-icons btn-icon">visibility</i>
+                    Preview
+                </button>
+                </a>
+                <button class="btn btn-outline" onclick="openShareModal()">
+                    <i class="material-icons btn-icon">share</i>
+                    Share
+                </button>
+                <button class="btn btn-outline">
+                    <i class="material-icons btn-icon">edit</i>
+                    Edit
+                </button>
+                <button class="btn btn-outline">
+                    <i class="material-icons btn-icon">delete</i>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="shareOverlay" onclick="closeOnOutsideClick(event)">
+        <form class="modal" onclick="event.stopPropagation()">
+            
+            <div class="modal-body">
+                <div class="email-section">
+                    
+                    
+                    <div class="email-compose">
+                        <h3 class="section-title">Compose Email</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Subject Line</label>
+                            <input type="text" class="form-input" id="emailSubject" value="" placeholder="Enter email subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-input form-textarea" id="emailMessage" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <div style="display: flex;
+            justify-content: center;
+            align-items: center;
+            ">
+            <a href='#'
+   style='display: inline-block;
+          background-color: #1976d2;
+          color: #ffffff;
+          text-decoration: none;
+          padding: 14px 30px;
+          border-radius: 6px;
+          font-size: 16px;
+          font-weight: 600;
+          margin: 30px 0;
+          text-align: center;
+          min-width: 200px;
+          box-shadow: 0 2px 4px rgba(25, 118, 210, 0.3);
+          pointer-events: none;
+         '>
+   Take the Survey
+</a></div>
+                    </div>
+                </div>
+                
+                <div class="contacts-section">
+                    <h3 class="section-title">Select Recipients</h3>
+                    
+                    <div class="modal-header">
+
+                        <label class="select-all-label">
+                            <input type="checkbox" id="selectAllCheckbox" class="contact-checkbox" onchange="toggleSelectAllCheckbox(this)">
+                                <span>Select All</span>
+                        </label>
+                        
+                        <div class="selected-count">
+                            <span id="selectedCount">0</span> contacts selected
+                        </div>
+                    </div>
+                    
+                    <div class="contacts-list">
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Sarah Johnson</div>
+                                <div class="contact-email">sarah.johnson@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Mike Chen</div>
+                                <div class="contact-email">mike.chen@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Emily Rodriguez</div>
+                                <div class="contact-email">emily.rodriguez@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">David Kim</div>
+                                <div class="contact-email">david.kim@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Lisa Thompson</div>
+                                <div class="contact-email">lisa.thompson@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Alex Martinez</div>
+                                <div class="contact-email">alex.martinez@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Jennifer Lee</div>
+                                <div class="contact-email">jennifer.lee@email.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <input type="checkbox" class="contact-checkbox" onchange="updateSelectedCount()">
+                            <div class="contact-info">
+                                <div class="contact-name">Robert Wilson</div>
+                                <div class="contact-email">robert.wilson@email.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <div class="copy-link-section">
+                    <label class="form-label" style="margin-bottom: 0; margin-right: 12px;">Survey Link:</label>
+                    <input type="text" class="copy-input" value="https://survey.example.com/your-survey-id-12345" readonly>
+                    <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn-primary" onclick="sendSurvey(event)">Send Survey</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const subject = document.getElementById("emailSubject");
+const message = document.getElementById("emailMessage");
+
+        function openShareModal() {
+            document.getElementById('shareOverlay').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('shareOverlay').classList.remove('show');
+        }
+
+        function closeOnOutsideClick(event) {
+            // Only close if clicking on the overlay background, not the modal content
+            if (event.target === event.currentTarget) {
+                closeModal();
+            }
+        }
+
+        // Template data
+        const templates = {
+            invitation: {
+                subject: "Your feedback matters - Quick survey inside",
+                message: `Hi there!
+
+We'd love to hear your thoughts and feedback. Please take a few minutes to complete our survey - your responses will help us improve our services.
+
+Click the link below to get started:
+[Survey Link]
+
+Thank you for your time!
+
+Best regards,
+Your Team`
+            },
+            reminder: {
+                subject: "Reminder: Your feedback is important to us",
+                message: `Hello!
+
+Just a quick reminder about our survey. We haven't heard from you yet and would really value your input.
+
+It only takes a few minutes to complete:
+[Survey Link]
+
+Thanks for your time!
+
+Best regards,
+Your Team`
+            },
+            followup: {
+                subject: "Follow-up: Survey as promised",
+                message: `Hi there!
+
+Thank you for your interest! As promised, here's the link to our survey.
+
+We'd appreciate if you could take a few minutes to share your thoughts:
+[Survey Link]
+
+Your feedback helps us serve you better!
+
+Best regards,
+Your Team`
+            },
+            custom: {
+                subject: "",
+                message: ""
+            }
+        };
+
+        function toggleSelectAllCheckbox(checkbox) {
+            const checkboxes = document.querySelectorAll('.contact-checkbox');
+
+            checkboxes.forEach(cb => {
+                cb.checked = checkbox.checked;
+            });
+
+            updateSelectedCount();
+            updateSendButtonState();
+        }
+
+
+        function toggleSelectAll() {
+            const checkboxes = document.querySelectorAll('.contact-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = !allChecked;
+            });
+            
+            updateSelectedCount();
+            
+            const btn = event.target;
+            btn.textContent = allChecked ? 'Select All' : 'Deselect All';
+        }
+
+        function updateSelectedCount() {
+            const checkedBoxes = document.querySelectorAll('.contact-checkbox:checked');
+            document.getElementById('selectedCount').textContent = checkedBoxes.length;
+        }
+
+        function copyLink() {
+            const copyInput = document.querySelector('.copy-input');
+            copyInput.select();
+            document.execCommand('copy');
+            
+            const copyBtn = document.querySelector('.copy-btn');
+            const originalText = copyBtn.textContent;
+            copyBtn.textContent = 'Copied!';
+            copyBtn.style.background = '#94a3b8';
+            
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.style.background = 'var(--primary-color)';
+            }, 2000);
+        }
+
+        function sendSurvey(event) {
+    event.preventDefault();
+
+    const selectedContacts = document.querySelectorAll('.contact-checkbox:checked').length;
+    const subject = document.getElementById("emailSubject").value.trim();
+    const message = document.getElementById("emailMessage").value.trim();
+
+    if (selectedContacts === 0) {
+        showCustomAlert('Please select at least one recipient.');
+        return;
+    }
+    if (subject === "") {
+        showCustomAlert('Please fill subject area.');
+        return;
+    }
+    if (message === "") {
+        showCustomAlert('Please fill message area.');
+        return;
+    }
+
+    const sendBtn = event.target;
+    sendBtn.textContent = 'Sending...';
+    sendBtn.disabled = true;
+
+    // Simulate "sending..." for 2 seconds
+    setTimeout(() => {
+        showCustomAlert(`Survey sent to ${selectedContacts} recipients!`);
+        closeModal();
+
+        // ✅ Reset checkboxes
+        document.querySelectorAll('.contact-checkbox').forEach(cb => cb.checked = false);
+
+        // ✅ Reset send button
+        sendBtn.textContent = 'Send Survey';
+        sendBtn.disabled = false;
+
+        // ✅ Optional: reset Select All button label
+        const selectAllBtn = document.getElementById('selectAllBtn'); // Make sure your button has this ID
+        if (selectAllBtn) {
+            selectAllBtn.textContent = 'Select All';
+        }
+
+        // ✅ Update count or other UI
+        updateSelectedCount();
+
+        document.getElementById("emailSubject").value = "";
+        document.getElementById("emailMessage").value = "";
+
+
+    }, 1000); // <--- Control how long it says "Sending..."
+}
+
+
+
+        function showCustomAlert(message) {
+    const alertBox = document.getElementById('customAlert');
+    alertBox.textContent = message;
+    alertBox.style.display = 'block';
+    alertBox.style.opacity = '1';
+
+    // After 3s, fade out
+    setTimeout(() => {
+        alertBox.style.opacity = '0';
+    }, 1500);
+
+    // After fade-out completes, hide it completely
+    setTimeout(() => {
+        alertBox.style.display = 'none';
+    }, 2000);
+    
+}
+
+
+
+
+        function closeModal() {
+            document.getElementById('shareOverlay').classList.remove('show');
+        }
+
+        // Initialize selected count
+        updateSelectedCount();
+
+    </script>
+</body>
+</html>

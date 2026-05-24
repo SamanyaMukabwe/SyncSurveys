@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SyncSurveys</title>
+  <link rel="icon" type="image/x-icon" href="logo lp.svg">
+  <!-- Google Material Icons -->
+   <script>
+  // Prevent flicker of wrong active link before JS loads
+  const lastPage = localStorage.getItem('lastPage') || 'surveys.html';
+  window.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const iframe = document.querySelector('iframe');
+    const pageTitle = document.querySelector('.page-title');
+
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === lastPage) {
+        link.classList.add('active');
+        if (pageTitle) {
+          pageTitle.textContent = link.querySelector('.nav-text').textContent;
+        }
+      } else {
+        link.classList.remove('active');
+      }
+    });
+
+    if (iframe) {
+      iframe.src = lastPage;
+    }
+  });
+</script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #1976d2;
+      --primary-hover: #1565c0;
+      --sidebar-bg: #f9fafb;
+      --sidebar-text: #444444;
+      --sidebar-hover: #f5f5f5;
+      --sidebar-active: #e3f2fd;
+      --sidebar-active-border: #1976d2;
+      --sidebar-border: #e0e0e0;
+      --sidebar-width: 260px;
+      --sidebar-collapsed-width: 64px;
+      --header-height: 64px;
+      --sidebar-active-border2: #03b5d4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      color: #333;
+      background-color: #f9f9f9;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--sidebar-bg);
+      color: var(--sidebar-text);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--sidebar-border);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+      position: fixed;
+      height: 100vh;
+      
+    }
+
+    .sidebar-collapsed {
+      width: var(--sidebar-collapsed-width);
+    }
+
+    .sidebar-header {
+      height: var(--header-height);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--sidebar-border);
+      background-color: var(--sidebar-bg);
+    }
+
+    .sidebar-header .logo {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      color: var(--primary-color);
+    }
+
+    .logo-icon {
+      color: var(--primary-color);
+      margin-right: 12px;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: auto;
+      margin-right: 6px;
+      vertical-align: middle;
+      display: inline-block;
+      transform: translateY(2px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+
+    .sidebar-collapsed .logo-text {
+      display: none;
+    }
+
+    .sidebar-menu {
+      padding: 16px 0;
+      flex-grow: 1;
+      
+    }
+
+    .menu-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px 16px 8px;
+      color: #757575;
+      font-weight: 600;
+    }
+
+    .sidebar-collapsed .menu-title {
+      display: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-item {
+      position: relative;
+      margin: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .nav-link {
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--sidebar-text);
+      transition: all 0.2s ease;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background-color: var(--sidebar-hover);
+    }
+
+    .nav-link.active {
+      background-color: var(--sidebar-active);
+      color: var(--primary-color);
+      border-left: 3px solid var(--sidebar-active-border);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      min-width: 24px;
+      display: flex;
+      justify-content: center;
+      margin-right: 16px;
+    }
+
+    .sidebar-collapsed .nav-text {
+      display: none;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background-color: var(--primary-color);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      min-width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sidebar-collapsed .nav-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      height: 16px;
+      width: 16px;
+      font-size: 9px;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--sidebar-border);
+      padding: 16px;
+    }
+
+    .sidebar-collapsed .sidebar-footer {
+      display: flex;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .sidebar-footer .user-info {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #e1e1e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      overflow: hidden;
+    }
+
+    .sidebar-collapsed .user-details {
+      display: none;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: #757575;
+    }
+
+    .sidebar-toggle {
+      position: absolute;
+      bottom: 20px;
+      right: -12px;
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary-color);
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      margin-left: var(--sidebar-width);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-menu-toggle {
+        display: none;
+
+    }
+
+    .sidebar-collapsed + .main-content {
+      margin-left: var(--sidebar-collapsed-width);
+    }
+
+    .top-header {
+      height: var(--header-height);
+      background-color: white;
+      border-bottom: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .header-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .header-icon:hover {
+      background-color: var(--sidebar-hover);
+    }
+
+    .content-area {
+      padding: 2px;
+      flex-grow: 1;
+    }
+
+    .iframe-container {
+      background: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      height: calc(100vh - var(--header-height));
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.show {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+      
+      .sidebar-collapsed + .main-content {
+        margin-left: 0;
+      }
+      
+      .mobile-menu-toggle {
+        display: flex;
+        margin-right: 16px;
+      }
+    }
+
+    /* Tooltip for collapsed sidebar */
+    .nav-item .tooltip {
+      position: absolute;
+      left: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(50, 50, 50, 0.9);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .sidebar-collapsed .nav-item:hover .tooltip {
+      opacity: 1;
+      left: 70px;
+    }
+
+    .badge-link {
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .badge-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .badge-link:active {
+  transform: translateY(2px);
+}
+
+
+    .badge-warning {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1976d2; /* dark amber text */
+    background-color: #e3f2fd; /* soft warning yellow */
+    border: 1px solid #1565c0; /* subtle border */
+    border-radius: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    
+}
+  </style>
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <a href="main.html" class="logo-link">
+    <div class="sidebar-header">
+      <div class="logo">
+        <img src="logo.svg" alt="Logo" class="logo-img" />
+        <span class="logo-text">SyncSurveys</span>
+      </div>
+    </a>
+    </div>  
+
+    <div class="sidebar-menu">
+
+      <div class="menu-title">Surveys</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="surveys.html" class="nav-link" target="mainFrame">
+            <span class="material-icons nav-icon">dashboard</span>
+            <span class="nav-text">Surveys</span>
+            <span class="tooltip">Surveys</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="create_survey.html" class="nav-link" target="mainFrame">
+            <span class="material-icons nav-icon">add_circle</span>
+            <span class="nav-text">Create Survey</span>
+            <span class="tooltip">Create Survey</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="analytics3.html" class="nav-link">
+            <span class="material-icons nav-icon">analytics</span>
+            <span class="nav-text">Analytics</span>
+            <span class="tooltip">Analytics</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="templates.html" class="nav-link">
+            <span class="material-icons nav-icon">library_books</span>
+            <span class="nav-text">Drafts</span>
+            <span class="tooltip">Drafts</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="menu-title">Administration</div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="email_list.html" class="nav-link">
+            <span class="material-icons nav-icon">email</span>
+            <span class="nav-text">Email List</span>
+            <span class="tooltip">Email List</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="settings.html" class="nav-link">
+            <span class="material-icons nav-icon">settings</span>
+            <span class="nav-text">Settings</span>
+            <span class="tooltip">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      
+      <div class="user-info">
+        <div class="user-avatar">
+          <span class="material-icons">person</span>
+        </div>
+        <div class="user-details">
+          <div class="user-name">John Doe</div>
+          <div class="user-role">johndoe@gmail.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-toggle" id="sidebarToggle">
+      <span class="material-icons" id="toggleIcon">chevron_left</span>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span class="material-icons">menu</span>
+      </div>
+      <h1 class="page-title">SyncSurveys Dashboard</h1>
+      <a href="settings.html" class="badge-link" hidden>
+        <div class="badge badge-warning" style="margin-left: 10px;" >Your free trial has expired. Select a Plan to continue</div>
+      </a>
+      
+    </header>
+
+    <div class="content-area">
+      <div class="iframe-container">
+        <iframe title="Dashboard Content" name="mainFrame" src="surveys.html"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const toggleIcon = document.getElementById('toggleIcon');
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const mainContent = document.querySelector('.main-content');
+  const iframe = document.querySelector('iframe');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const pageTitle = document.querySelector('.page-title');
+
+  // Sidebar toggle
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('sidebar-collapsed');
+    toggleIcon.textContent = sidebar.classList.contains('sidebar-collapsed') ? 'chevron_right' : 'chevron_left';
+  });
+
+  // Mobile sidebar toggle
+  if (mobileMenuToggle) {
+    mobileMenuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('show');
+    });
+  }
+
+  // Navigation click handling
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+
+      // Update iframe
+      const href = link.getAttribute('href');
+      if (iframe) iframe.src = href;
+
+      // Save to localStorage
+      localStorage.setItem('lastPage', href);
+
+      // Update active class
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      // Update page title
+      if (pageTitle) {
+        pageTitle.textContent = link.querySelector('.nav-text').textContent;
+      }
+
+      // Close sidebar on mobile
+      if (window.innerWidth <= 992) {
+        sidebar.classList.remove('show');
+      }
+    });
+  });
+
+  // Sidebar collapse on small screens
+  function handleResize() {
+    if (window.innerWidth <= 992) {
+      sidebar.classList.add('sidebar-collapsed');
+      toggleIcon.textContent = 'chevron_right';
+    }
+  }
+
+  window.addEventListener('resize', handleResize);
+  handleResize();
+</script>
+
+</body>
+</html>

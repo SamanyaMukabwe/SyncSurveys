@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7fafc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --sidebar-text: #374151;
+      --sidebar-active: #111827;
+      --accent: #1a1a2e;
+      --max-width: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Add some padding for smaller screens */
+  box-sizing: border-box;
+}
+
+.navbar {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(79,142,247,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1976d2;
+  letter-spacing: 0.5px;
+}
+.logo-img {
+      height: 40px;
+      width: auto;
+      margin-right: 6px;
+      vertical-align: middle;
+      display: inline-block;
+      transform: translateY(4px);
+}
+.logo-group {
+  display: flex;
+  align-items: center;
+  cursor:pointer
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+.nav-links a {
+  color: #3a3a3e;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: #1976d2;
+}
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+.btn-outline {
+  border: 1.5px solid #1976d2;
+  color: #4f8ef7;
+  background: transparent;
+  padding: 0.5rem 1.3rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+  font-size: 1rem;
+}
+.btn-outline:hover {
+  background: #e7f0fe;
+}
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.3rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(79,142,247,.06);
+}
+.btn-primary:hover {
+  background: #346ede;
+}
+
+    /* Layout */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      grid-template-rows: auto 1fr;
+      gap: 0 60px;
+    }
+
+    /* Header */
+    header {
+      grid-column: 1 / -1;
+      padding: 80px 0 48px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      margin-bottom: 56px;
+    }
+
+    header h1 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .last-updated {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    /* Main content */
+    main {
+      grid-column: 1;
+      padding-bottom: 100px;
+    }
+
+    .intro {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .intro strong {
+      font-weight: 500;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    section h2 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-top: 8px;
+    }
+
+    section p {
+      color: #333;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+
+    section ul, section ol {
+      padding-left: 24px;
+      color: #333;
+      font-size: 15.5px;
+    }
+
+    section li {
+      margin-bottom: 8px;
+    }
+
+    /* Sidebar */
+    aside {
+      grid-column: 2;
+      position: sticky;
+      top: 40px;
+      align-self: start;
+      padding: 24px;
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    aside .sidebar-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sidebar-active);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    aside nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 5px 0;
+      transition: color 0.2s;
+      line-height: 1.4;
+    }
+
+    aside nav a:hover {
+      color: var(--sidebar-active);
+    }
+
+    aside nav a.active {
+      color: var(--sidebar-active);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+      }
+      header { grid-column: 1; }
+      aside { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+   
+
+  <header>
+    <h1>Terms of Service</h1>
+    <p class="last-updated">Last updated on 27th of February, 2026</p>
+  </header>
+
+  <main>
+    <p class="intro">
+      Welcome to SyncSurvys (“we”, “us”, or “our”). These Terms & Conditions (“Terms”) govern your access to and use of syncsurveys.com and any products or services purchased from us (“Services”).
+By accessing our Website or purchasing our Services, you agree to be bound by these Terms. This Customer Terms of Service is entered into by and between SyncSurvys and the entity or person placing an order for or accessing any Services ("Customer" or "you"). If you are accessing or using the Services on behalf of your company, you represent that you are authorized to accept this Agreement on behalf of your company, and all references to "you" or "Customer" reference your company. <strong>Please note that if you sign up for the Services using an email address from your employer or another entity, then (1) you will be deemed to represent such party, (2) your acceptance will bind your employer or that entity to these terms, and (3) the words "Customer", "you" or "your" in this Agreement will refer to your employer or that entity.</strong>
+    </p>
+    <p class="intro">
+      This Agreement permits Customer to purchase subscriptions to online software-as-a-service products and other services from SyncSurvys pursuant to any SyncSurvys ordering documents, online registration, order descriptions or order confirmations referencing this Agreement ("Order Form(s)") and sets forth the basic terms and conditions under which those products and services will be delivered.
+    </p>
+
+    <section id="the-services">
+        
+      <h2>1. The Services</h2>
+        <h4>(i) Access and usage</h4>
+            <p> Subject to these Terms, we will provide the SyncSurvys Services to you in accordance with the subscription plan. For using SyncSurvys Services, you must register and create an account ("Account"). Creation of Account may require you to (i) provide your contact information; (ii) submit any form of authentication during registration process, as may be determined by us; and (iii) indicate your agreement to the Terms. You must provide accurate and complete information and keep your Account information updated. You shall not: (i) select and/or use a username or name of another person with the intent to impersonate that person; (ii) use as a username a name that is otherwise offensive, vulgar and/or obscene; and (iii) use a as a username a name subject to any rights of a person other than you without appropriate authorization. </p>
+        <h4>(ii) Suspended accounts</h4>
+            <p>You should not create an Account and/or use the SyncSurvys Services if you have been previously removed by us and/or banned from the SyncSurvys Services for any reason. You are fully responsible for all activities that occur under your Account and for other actions taken in connection with your Account. SyncSurveys reserves the right to suspend, restrict, or terminate your Account for reasons including, but not limited to: violations of company policies, fraudulent or deceptive activity, security risks, infringement of intellectual property rights, non-payment of fees, or prolonged inactivity.</p>
+        <h4>(iii) Updates</h4>
+            <p>SyncSurvys may update the Services from time to time, provided that such updates do not materially reduce the core functionality.</p>
+    </section>
+
+    <section id="customer-data">
+      <h2>2. Privacy and data protection</h2>
+      <p>Our privacy practices regarding Personal Information stored using the Website and/or Rocket Services are governed by the then-current version of our Privacy Policy ("Privacy Policy"). They apply to consumer users of the Services, inclusive of the Free, Premium and Pro plans</p>
+    </section>
+
+    <section id="fees">
+      <h2>3. Fees, Payment Terms and Refund Policy</h2>
+        <h4>(i) Fees</h4>
+            <p>Customer agrees to pay all fees specified in the Order Form. All fees are non-refundable except as expressly set forth in the Refund Policy section. SyncSurvys reserves the right to modify pricing with thirty (30) days' written notice prior to the start of any renewal subscription term.</p>
+        <h4>(ii) Payment</h4>
+            <p>Payments for our digital products and services are processed securely through our payment partner Paddle. Customer must keep all information in its billing account current to ensure that all Fees are charged to the appropriate account and are timely paid. All Fees and other amounts payable by Customer under this Agreement are exclusive of taxes and similar assessments.The Customer is responsible for all sales, use and excise taxes, and any other similar taxes, duties and charges of any kind imposed by any federal, state or local governmental or regulatory authority.</p>
+        <h4>(iii) Refund Policy</h4>
+            <p>All payments made for subscriptions, services, or features on SyncSurveys are generally non-refundable, except where required by (1) law or (2) the service was unavailable due to verified system failures on SyncSurveys’ side for a prolonged period, and
+                The user reported the issue through official support channels within a reasonable time or (3) if a user is charged multiple times due to system errors, duplicate transactions will be refunded upon verification, users must report such issues within a reasonable timeframe after noticing the charge. Users are responsible for reviewing the features, pricing, and subscription terms before completing payment. Subscription fees are charged in advance for the selected billing period (monthly or annually). SyncSurveys does not provide refunds for partial unused subscription periods, including cases where the user chooses to cancel their subscription before the end of the billing cycle.</p>
+        
+    </section>
+
+    <section id="restrictions">
+      <h2>4. Restrictions, Responsibilities and Rights</h2>
+      <p>Customer will not: (a) make the Services available to third parties; (b) sell, resell, license, sublicense, distribute, or otherwise commercialize the Services; (c) use the Services to store or transmit infringing or unlawful material; (d) interfere with or disrupt the integrity or performance of the Services.</p>
+    </section>
+
+    <section id="warranties">
+      <h2>5. Warranties</h2>
+      <p>Each party represents and warrants that it has the full legal right, authority, and capacity to enter into and perform its obligations under this Agreement. SyncSurvys warrants that the Services will perform in all material respects in accordance with the applicable user documentation provided by SyncSurvys, subject to any limitations, maintenance periods, or service disruptions that may occur from time to time. Customer acknowledges that no software or online service can be guaranteed to operate without interruption or error.
+        EXCEPT AS EXPRESSLY PROVIDED IN THIS AGREEMENT, SYNSURVYS DISCLAIMS ALL OTHER WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR SATISFACTORY QUALITY. SyncSurvys does not warrant that the Services will meet all Customer requirements or that operation of the Services will be uninterrupted, secure, or completely error-free.</p>
+    </section>
+
+    <section id="confidential-information">
+      <h2>6. Confidential Information</h2>
+      <p>Each party agrees to protect the other party’s Confidential Information using at least the same degree of care that it uses to protect its own confidential and proprietary information, but in no event less than reasonable care. Confidential Information includes, but is not limited to, business strategies, customer data, technical documentation, pricing information, financial records, trade secrets, and any other information reasonably considered confidential under the circumstances.
+
+Neither party shall disclose the other party’s Confidential Information to any third party without prior written consent, except that disclosure may be permitted to employees, contractors, consultants, legal advisors, or service providers who have a legitimate need to know such information in order to perform obligations under this Agreement, provided that such persons are bound by confidentiality obligations at least as protective as those contained herein. The obligations under this section shall survive termination or expiration of this Agreement for a reasonable period or as otherwise required by applicable law</p>
+    </section>
+
+    <section id="term-and-termination">
+      <h2>7. Term and Termination</h2>
+      <p>This Agreement commences on the date first accepted and continues until all subscriptions hereunder have expired or been terminated. Either party may terminate this Agreement upon written notice if the other party materially breaches the Agreement and fails to cure within thirty (30) days of receiving notice. Either party may also terminate this Agreement immediately if the other party becomes insolvent, enters bankruptcy proceedings, or engages in unlawful activity that materially affects the performance of this Agreement.</p>
+    </section>
+
+    <section id="indemnity">
+      <h2>8. Indemnity</h2>
+      <p>Customer agrees to defend, indemnify, and hold harmless SyncSurvys, its affiliates, officers, employees, and agents from and against any claims, damages, losses, liabilities, costs, or expenses (including reasonable legal fees) arising out of or related to Customer’s use of the Services in violation of this Agreement, applicable laws, or the rights of any third party.</p>
+    </section>
+  </main>
+
+  <aside>
+    <div class="sidebar-label">On this page</div>
+    <nav>
+      <a href="#the-services">1. The Services</a>
+      <a href="#customer-data">2. Privacy and data protection</a>
+      <a href="#fees">3. Fees, Payment Terms and Refund Policy</a>
+      <a href="#restrictions">4. Restrictions, Responsibilities and Rights</a>
+      <a href="#warranties">5. Warranties</a>
+      <a href="#confidential-information">6. Confidential Information</a>
+      <a href="#term-and-termination">7. Term and Termination</a>
+      <a href="#indemnity">8. Indemnity</a>
+    </nav>
+  </aside>
+
+</div>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('aside nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`aside nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

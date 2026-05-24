@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7fafc;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --sidebar-text: #374151;
+      --sidebar-active: #111827;
+      --accent: #1a1a2e;
+      --max-width: 1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    .container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Add some padding for smaller screens */
+  box-sizing: border-box;
+}
+
+.navbar {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(79,142,247,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 99;
+}
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #1976d2;
+  letter-spacing: 0.5px;
+}
+.logo-img {
+      height: 40px;
+      width: auto;
+      margin-right: 6px;
+      vertical-align: middle;
+      display: inline-block;
+      transform: translateY(4px);
+}
+.logo-group {
+  display: flex;
+  align-items: center;
+  cursor:pointer
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+.nav-links a {
+  color: #3a3a3e;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+.nav-links a:hover {
+  color: #1976d2;
+}
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+.btn-outline {
+  border: 1.5px solid #1976d2;
+  color: #4f8ef7;
+  background: transparent;
+  padding: 0.5rem 1.3rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.18s, color 0.18s;
+  font-size: 1rem;
+}
+.btn-outline:hover {
+  background: #e7f0fe;
+}
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1.3rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(79,142,247,.06);
+}
+.btn-primary:hover {
+  background: #346ede;
+}
+
+    /* Layout */
+    .page-wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      grid-template-rows: auto 1fr;
+      gap: 0 60px;
+    }
+
+    /* Header */
+    header {
+      grid-column: 1 / -1;
+      padding: 80px 0 48px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      margin-bottom: 56px;
+    }
+
+    header h1 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: clamp(48px, 7vw, 80px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .last-updated {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+    }
+
+    /* Main content */
+    main {
+      grid-column: 1;
+      padding-bottom: 100px;
+    }
+
+    .intro {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+
+    .intro strong {
+      font-weight: 500;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    section h2 {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-top: 8px;
+    }
+
+    section p {
+      color: #333;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+    }
+
+    section ul, section ol {
+      padding-left: 24px;
+      color: #333;
+      font-size: 15.5px;
+    }
+
+    section li {
+      margin-bottom: 8px;
+    }
+
+    /* Sidebar */
+    aside {
+      grid-column: 2;
+      position: sticky;
+      top: 40px;
+      align-self: start;
+      padding: 24px;
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    aside .sidebar-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sidebar-active);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    aside nav a {
+      display: block;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      padding: 5px 0;
+      transition: color 0.2s;
+      line-height: 1.4;
+    }
+
+    aside nav a:hover {
+      color: var(--sidebar-active);
+    }
+
+    aside nav a.active {
+      color: var(--sidebar-active);
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+      }
+      header { grid-column: 1; }
+      aside { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+   
+
+  <header>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated on 27th of February, 2026</p>
+  </header>
+
+  <main>
+    <p class="intro">
+        Welcome to SyncSurveys (“we,” “our,” or “us”). Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and protect your personal information when you use the SyncSurveys platform, website, and related services.
+
+By using SyncSurveys, you agree to the practices described in this Privacy Policy. If you do not agree, you should not use our services.
+    </p>
+
+    <section id="Information-We-Collect">
+        
+      <h2>1. Information We Collect</h2>
+        <h4>(i) Information You Provide Directly</h4>
+            <p> We may collect personal information that you voluntarily provide when you:
+(1) Create an account.
+
+(2) Create, distribute, or respond to surveys.
+
+(3) Contact customer support.
+
+(4) Subscribe to paid plans.
+
+(5) Participate in feedback or analytics features. 
+This may include:
+(1) Name and username.
+
+(2) Email address.
+
+(3) Payment information (processed via third-party payment providers).
+
+(4) Survey responses and analytics data.
+
+</p>
+        <h4>(ii) Automatically Collected Information</h4>
+            <p>We may automatically collect:
+(1) Device information.
+
+(2) IP address.
+
+(3) Browser type
+
+(4) Usage statistics.
+
+(5) Log data related to platform interactions.
+            </p>
+        <h4>(iii) Survey Data</h4>
+            <p>Survey creators are responsible for the content they collect from respondents. SyncSurveys acts as a data processor and does not control how survey creators use their collected data.</p>
+    </section>
+
+    <section id="How-We-Use-Information">
+      <h2>2. How We Use Information</h2>
+      <p>We use collected information to:
+(1) Provide and maintain services.
+
+(2) Process payments and subscriptions.
+
+(3) Improve platform performance and security.
+
+(4) Generate analytics and insights (where enabled).
+
+(5) Provide customer support.
+(6) Send service-related notifications.
+<br>
+We do not sell personal data to third parties.
+      </p>
+    </section>
+
+    <section id="Legal">
+      <h2>3. Legal Basis for Processing</h2>
+            <p>Where applicable, we process personal information based on:
+                (1) User consent. (2) Contractual necessity for providing services.(3) Legal obligations.
+(4) Legitimate business interests.
+                
+            </p>
+    </section>
+
+    <section id="Data-Sharing">
+        <h2>4. Data Sharing and Disclosure</h2>
+        <p>We may share information with:(1) Payment processors for subscription processing.(2) Cloud service providers for hosting and storage. (3) Legal authorities when required by law. (4) Third-party integrations authorized by users</p>
+    </section>
+
+    <section id="Data-Retention">
+      <h2>5. Data Retention</h2>
+      <p>
+        We retain personal data only as long as necessary to:
+
+(1) Provide services.
+
+(2) Comply with legal obligations.
+
+(3) Resolve disputes.
+
+(4) Enforce agreements.
+
+Users may request data deletion subject to legal and operational requirements.
+      </p>
+    </section>
+
+    <section id="Security">
+      <h2>6. Security</h2>
+      <p>
+        We implement reasonable technical and organizational security measures to protect user data. However, no internet-based system can guarantee absolute security.
+
+Users are responsible for:
+
+(1) Maintaining strong passwords.
+
+(2) Protecting account credentials.
+      </p>
+    </section>
+
+    <section id="User-Rights">
+      <h2>7. User Rights</h2>
+      <p>
+        Depending on your location, you may have rights to:
+
+(1) Access your data.
+
+(2) Correct inaccurate information.
+
+(3) Request deletion of personal data.
+
+(4) Restrict processing.
+
+(5) Export data.
+
+Requests can be submitted through our support channels.
+      </p>
+    </section>
+
+    <section id="Cookies">
+      <h2>8. Cookies and Tracking Technologies</h2>
+        <p>
+            We may use cookies to:
+
+(1) Improve user experience.
+
+(2) Track platform performance.
+
+(3) Enable authentication.
+
+Users can manage cookie preferences through browser settings.
+        </p>
+    </section>
+
+    <section id="Third-Party-Services">
+      <h2>9. Third-Party Services</h2>
+        <p>
+SyncSurveys may integrate with third-party services. We are not responsible for the privacy practices of third-party platforms.
+
+Users should review third-party privacy policies before using integrations.        </p>
+    </section>
+
+    <section id="Children’s-Privacy">
+      <h2>10. Children’s Privacy</h2>
+        <p>
+            SyncSurveys is not intended for children under applicable legal age requirements. We do not knowingly collect data from children without appropriate legal consent.
+        </p>
+    </section>
+
+    <section id="International-Data-Transfers">
+      <h2>11. International Data Transfers</h2>
+        <p>
+Your information may be processed and stored in locations outside your country of residence where permitted by law.        </p>
+    </section>
+
+    <section id="Changes">
+      <h2>12. Changes to This Privacy Policy</h2>
+        <p>
+We may update this Privacy Policy periodically. Changes will be posted on this page with a revised effective date.
+
+Continued use of the platform after updates constitutes acceptance of the changes.
+</p>
+    </section>
+  </main>
+
+  <aside>
+    <div class="sidebar-label">On this page</div>
+    <nav>
+      <a href="#Information-We-Collect">1. Information We Collect</a>
+      <a href="#How-We-Use-Information">2. How We Use Information</a>
+      <a href="#Legal">3. Legal Basis for Processing</a>
+      <a href="#Data-Sharing">4. Data Sharing and Disclosure</a>
+      <a href="#Data-Retention">5. Data Retention</a>
+      <a href="#Security">6. Security</a>
+      <a href="#User-Rights">7. User Rights</a>
+      <a href="#Cookies">8. Cookies and Tracking Technologies</a>
+      <a href="#Third-Party-Services">9. Third-Party Services</a>
+      <a href="#Children’s-Privacy">10. Children’s Privacy</a>
+      <a href="#International-Data-Transfers">11. International Data Transfers</a>
+      <a href="#Changes">12. Changes to This Privacy Policy</a>
+    </nav>
+  </aside>
+
+</div>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('aside nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`aside nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

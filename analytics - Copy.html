@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #d4bdde;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 charts per row */
+    gap: 2rem; /* spacing between charts */
+    width: 100%;
+    max-width: 65vw; /* keeps charts centered and readable */
+}
+
+.chart {
+    padding: 1rem;
+    border: 1px solid #f49131;
+    border-radius: 1rem;
+    background: #251c35;
+    box-shadow: 0 0 16px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chart canvas {
+    width: 65% !important;
+    height: 300px !important;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="chart">
+            <canvas id="barchart"></canvas>
+        </div>
+        <div class="chart">
+            <canvas id="doughnut" ></canvas>
+        </div>
+        <div class="chart">
+            <canvas id="barchart" ></canvas>
+        </div>
+        <div class="chart">
+            <canvas id="doughnut" ></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart1.js"></script>
+    <script src="chart2.js"></script>
+</body>
+</html>

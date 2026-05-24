@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Management</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1976d2;
+            --primary-light: #e3f2fd;
+            --primary-dark: #1565c0;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --danger-color: #e53935;
+            --danger-hover: #c62828;
+            --success-color: #43a047;
+            --warning-color: #fb8c00;
+            --gray-light: #f1f5f9;
+            --gray-medium: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 100vw;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            transition: border-color 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--gray-light);
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        tr:hover {
+            background-color: var(--gray-light);
+        }
+
+        .action-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+
+        .btn-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background-color: transparent;
+        }
+
+        .btn-icon.edit {
+            color: var(--primary-color);
+        }
+
+        .btn-icon.edit:hover {
+            background-color: var(--primary-light);
+        }
+
+        .btn-icon.delete {
+            color: var(--danger-color);
+        }
+
+        .btn-icon.delete:hover {
+            background-color: rgba(229, 57, 53, 0.1);
+        }
+
+        .checkbox-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .checkbox-wrapper input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkmark {
+            position: relative;
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-wrapper:hover .checkmark {
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-wrapper input:checked ~ .checkmark {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-wrapper input:checked ~ .checkmark:after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 2px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--gray-medium);
+            font-style: italic;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="actions">
+                <a href="Create_Email.html" class="btn-link">
+                <button class="btn btn-primary">
+                    <span class="material-icons">add</span>
+                    Add Email
+                </button>
+                </a>
+                <button class="btn btn-danger">
+                    <span class="material-icons">delete</span>
+                    Delete
+                </button>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Search emails, names, or surnames..." id="searchInput">
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recipient</th>
+                            <th>Name</th>
+                            <th>Surname</th>
+                            <th style="width: 140px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                                    <span>Actions</span>
+                                    <label class="checkbox-wrapper">
+                                        <input type="checkbox" id="selectAll">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr class="data-row">
+                            <td>john.doe@example.com</td>
+                            <td>John</td>
+                            <td>Doe</td>
+                            <td class="action-cell">
+                                <button class="btn-icon edit">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn-icon delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>adamsmith@company.com</td>
+                            <td>Adam</td>
+                            <td>Smith</td>
+                            <td class="action-cell">
+                                <button class="btn-icon edit">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn-icon delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>amandabrown@gmail.com</td>
+                            <td>Amanda</td>
+                            <td>Brown</td>
+                            <td class="action-cell">
+                                <button class="btn-icon edit">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn-icon delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>paulwhite@gmail.com</td>
+                            <td>Paul</td>
+                            <td>White</td>
+                            <td class="action-cell">
+                                <button class="btn-icon edit">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn-icon delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        <tr class="data-row">
+                            <td>angeladams@example.com</td>
+                            <td>Angel</td>
+                            <td>Adams</td>
+                            <td class="action-cell">
+                                <button class="btn-icon edit">
+                                    <span class="material-icons">edit</span>
+                                </button>
+                                <button class="btn-icon delete">
+                                    <span class="material-icons">delete</span>
+                                </button>
+                                <label class="checkbox-wrapper">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="checkmark"></span>
+                                </label>
+                            </td>
+                        </tr>
+                        <tr id="noResults" class="hidden">
+                            <td colspan="4" class="no-results">
+                                No emails found matching your search criteria.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elements
+        const searchInput = document.getElementById('searchInput');
+        const selectAllCheckbox = document.getElementById('selectAll');
+        const tableBody = document.getElementById('tableBody');
+        const noResults = document.getElementById('noResults');
+        const dataRows = document.querySelectorAll('.data-row');
+        const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleRows = 0;
+
+            dataRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                const email = cells[0].textContent.toLowerCase();
+                const name = cells[1].textContent.toLowerCase();
+                const surname = cells[2].textContent.toLowerCase();
+
+                const isMatch = email.includes(searchTerm) || 
+                               name.includes(searchTerm) || 
+                               surname.includes(searchTerm);
+
+                if (isMatch) {
+                    row.classList.remove('hidden');
+                    visibleRows++;
+                } else {
+                    row.classList.add('hidden');
+                    // Uncheck hidden rows
+                    const checkbox = row.querySelector('.row-checkbox');
+                    checkbox.checked = false;
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleRows === 0 && searchTerm !== '') {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            // Update select all checkbox state
+            updateSelectAllCheckbox();
+        }
+
+        // Update select all checkbox based on visible rows
+        function updateSelectAllCheckbox() {
+            const visibleCheckboxes = Array.from(rowCheckboxes).filter(cb => 
+                !cb.closest('.data-row').classList.contains('hidden')
+            );
+            
+            if (visibleCheckboxes.length === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+                return;
+            }
+
+            const checkedVisible = visibleCheckboxes.filter(cb => cb.checked);
+            
+            if (checkedVisible.length === 0) {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = false;
+            } else if (checkedVisible.length === visibleCheckboxes.length) {
+                selectAllCheckbox.checked = true;
+                selectAllCheckbox.indeterminate = false;
+            } else {
+                selectAllCheckbox.checked = false;
+                selectAllCheckbox.indeterminate = true;
+            }
+        }
+
+        // Search input event listener
+        searchInput.addEventListener('input', performSearch);
+
+        // Select all checkbox functionality
+        selectAllCheckbox.addEventListener('change', function() {
+            const visibleCheckboxes = Array.from(rowCheckboxes).filter(cb => 
+                !cb.closest('.data-row').classList.contains('hidden')
+            );
+            
+            visibleCheckboxes.forEach(checkbox => {
+                checkbox.checked = this.checked;
+            });
+        });
+
+        // Individual checkbox update
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectAllCheckbox);
+        });
+
+        // Initial setup
+        updateSelectAllCheckbox();
+    </script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Survey - PulseInsight</title>
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #1976d2;
+      --primary-hover: #1565c0;
+      --primary-light: #e3f2fd;
+      --text-color: #333333;
+      --text-secondary: #666666;
+      --border-color: #e0e0e0;
+      --bg-color: #f9f9f9;
+      --card-bg: #ffffff;
+      --success-color: #4caf50;
+      --warning-color: #ff9800;
+      --error-color: #f44336;
+      --header-height: 64px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.5;
+    }
+
+  
+
+    /* Main Content Styles */
+    .main-content {
+      padding: 10px;
+      max-width: 100vw;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Button Styles */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-icon {
+      margin-right: 8px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-text {
+      background-color: transparent;
+      color: var(--primary-color);
+      padding: 10px;
+    }
+
+    .btn-text:hover {
+      background-color: rgba(25, 118, 210, 0.05);
+    }
+
+    /*tags*/
+
+  .tag-input-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .tag-input-wrapper:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.1);
+  }
+
+  .tag-input-wrapper input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 4px;
+    min-width: 120px;
+  }
+
+  .tag {
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 4px;
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .tag .remove-tag {
+    margin-left: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+    /* Question Builder Styles */
+    .questions-container {
+      margin-top: 24px;
+    }
+
+    .question-card {
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .question-header {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .question-type {
+      display: flex;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .question-type .material-icons {
+      font-size: 18px;
+      margin-right: 8px;
+    }
+
+    .question-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .question-body {
+      padding: 16px;
+    }
+
+    .rating-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .rating-option {
+      text-align: center;
+    }
+
+    .rating-scale {
+      display: flex;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .scale-label {
+      flex: 0 0 80px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .scale-points {
+      flex-grow: 1;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .scale-point {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .radio-button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .radio-value {
+      font-weight: 600;
+    }
+
+    .radio-label {
+      font-size: 12px;
+      text-align: center;
+      max-width: 80px;
+    }
+
+    .scale-point:hover .radio-button {
+      border-color: var(--primary-color);
+    }
+
+    .scale-point input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .scale-point input[type="radio"]:checked + .radio-button {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+
+    /* Add question button */
+    .add-question-container {
+      display: flex;
+      justify-content: center;
+      margin: 32px 0;
+    }
+
+    .add-question-button {
+      display: flex;
+      align-items: center;
+      background-color: transparent;
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 16px 24px;
+      color: var(--primary-color);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .add-question-button:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-color);
+    }
+
+    .add-question-button .material-icons {
+      margin-right: 8px;
+    }
+
+    /* Bottom actions */
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 24px 0;
+      margin-top: 32px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .rating-scale {
+        flex-direction: column;
+      }
+      
+      .scale-label {
+        flex: auto;
+        margin-bottom: 8px;
+      }
+
+      .form-actions {
+        justify-content: center; /* center everything if super small */
+        gap: 16px;
+      }
+      
+      .action-buttons {
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .rating-scale {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .scale-label {
+        margin-bottom: 8px;
+      }
+
+      .scale-points {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .rating-option {
+        flex: 1 1 120px;
+        max-width: 120px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Content -->
+  <main class="main-content">
+  
+
+    <!-- Survey Details Form -->
+    <form id="surveyForm">
+      <!-- Basic Details Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Survey Details</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="surveyTitle">Survey Title</label>
+            <input type="text" class="form-control" id="surveyTitle" placeholder="e.g., Employee Engagement Survey 2025">
+          </div>
+          
+          <div class="form-group">
+            <label for="surveyDescription">Description</label>
+            <textarea class="form-control" id="surveyDescription" placeholder="Provide a brief description of the survey's purpose..."></textarea>
+            <div class="form-hint">This will be displayed to participants at the beginning of the survey.</div>
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Questions Card -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Survey Questions</h2>
+        </div>
+        <div class="card-body">
+          <p style="text-align: center;">Create questions for your survey below.</p>
+          
+          
+
+          <div class="questions-container"></div>
+          
+          <!-- Add Question Button -->
+          <div class="add-question-container action-buttons">
+            <button type="button" class="add-question-button" id="add-multiple-choice">
+              <span class="material-icons">add</span>
+              Add Multiple Choice
+            </button>
+            <button type="button" class="add-question-button" id="add-text-question">
+              <span class="material-icons">add</span>
+              Add Text Question
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Bottom Actions -->
+      <div class="form-actions">
+        <div class="action-buttons">
+          <button type="submit" class="btn btn-primary">
+            <span class="material-icons btn-icon">check_circle</span>
+            Create Template
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const questionsContainer = document.querySelector('.questions-container');
+  
+    // Generate HTML for Rating Scale Question
+    const createRatingQuestion = (index) => `
+      <div class="question-card" data-question-number="${index}">
+        <div class="question-header">
+          <div class="question-type">
+            <span class="material-icons">star_rate</span>
+            Rating Scale Question
+          </div>
+          <div class="question-actions">
+            <button type="button" class="btn btn-text delete-btn">
+              <span class="material-icons">delete</span>
+            </button>
+          </div>
+        </div>
+        <div class="question-body">
+          <div class="form-group">
+            <label>Question (${index})</label>
+            <input type="text" class="form-control" placeholder="How satisfied are you with your work-life balance?">
+          </div>
+          <div class="form-group">
+            <label>Description (Optional)</label>
+            <input type="text" class="form-control" placeholder="Additional context for the question...">
+          </div>
+          <div class="rating-scale">
+            <div class="scale-label">Rating Scale</div>
+            <div class="scale-points">
+              ${[1, 2, 3, 4, 5].map(num => `
+                <label class="scale-point">
+                  <input type="radio" disabled>
+                  <div class="radio-button">
+                    <span class="radio-value">${num}</span>
+                  </div>
+                  <div class="radio-label">${["Very Dissatisfied", "Dissatisfied", "Neutral", "Satisfied", "Very Satisfied"][num - 1]}</div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  
+    // Generate HTML for Text Question
+    const createTextQuestion = (index) => `
+      <div class="question-card" data-question-number="${index}">
+        <div class="question-header">
+          <div class="question-type">
+            <span class="material-icons">short_text</span>
+            Text Question
+          </div>
+          <div class="question-actions">
+            <button type="button" class="btn btn-text delete-btn">
+              <span class="material-icons">delete</span>
+            </button>
+          </div>
+        </div>
+        <div class="question-body">
+          <div class="form-group">
+            <label>Question (${index})</label>
+            <input type="text" class="form-control" placeholder="Please describe your experience.">
+          </div>
+          <div class="form-group">
+            <label>Answer</label>
+            <textarea class="form-control" rows="4" placeholder="Type your answer here..." disabled></textarea>
+          </div>
+        </div>
+      </div>
+    `;
+  
+    // Add question and update numbers
+    function addQuestion(type) {
+      const currentCount = questionsContainer.querySelectorAll('.question-card').length + 1;
+      const html = type === 'rating' ? createRatingQuestion(currentCount) : createTextQuestion(currentCount);
+      questionsContainer.insertAdjacentHTML('beforeend', html);
+      updateQuestionNumbers();
+    }
+  
+    // Update all question numbers on add/delete
+    function updateQuestionNumbers() {
+      const cards = [...questionsContainer.querySelectorAll('.question-card')];
+      cards.forEach((card, index) => {
+        card.setAttribute('data-question-number', index + 1);
+        const label = card.querySelector('label');
+        if (label) {
+          label.textContent = `Question (${index + 1})`;
+        }
+      });
+    }
+  
+    // Handle add buttons
+    document.getElementById('add-multiple-choice').addEventListener('click', () => {
+      addQuestion('rating');
+    });
+  
+    document.getElementById('add-text-question').addEventListener('click', () => {
+      addQuestion('text');
+    });
+  
+    // Delegate delete button functionality
+    questionsContainer.addEventListener('click', function (e) {
+      if (e.target.closest('.delete-btn')) {
+        e.target.closest('.question-card').remove();
+        updateQuestionNumbers();
+      }
+    });
+
+    //for tags
+    const tagBox = document.getElementById("tagBox");
+  const tagInput = document.getElementById("tagInput");
+  let tags = [];
+
+  tagInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      const value = tagInput.value.trim();
+      if (value && !tags.includes(value)) {
+        tags.push(value);
+        addTag(value);
+        tagInput.value = "";
+      }
+    } else if (e.key === "Backspace" && tagInput.value === "") {
+      const lastTag = tagBox.querySelector(".tag:last-of-type");
+      if (lastTag) {
+        tagBox.removeChild(lastTag);
+        tags.pop();
+      }
+    }
+  });
+
+  function addTag(text) {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+
+    const tagText = document.createElement("span");
+    tagText.textContent = text;
+
+    const remove = document.createElement("span");
+    remove.className = "remove-tag";
+    remove.textContent = "×";
+    remove.onclick = () => {
+      tagBox.removeChild(tag);
+      tags = tags.filter(t => t !== text);
+    };
+
+    tag.appendChild(tagText);
+    tag.appendChild(remove);
+    tagBox.insertBefore(tag, tagInput);
+  }
+
+  </script>
+  
+  
+</body>
+</html>
